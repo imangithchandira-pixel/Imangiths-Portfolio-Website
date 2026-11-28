@@ -1,5 +1,7 @@
 # Chandira Imanjith — portfolio
 
+**Live site: [chandiraimanjith.com](https://chandiraimanjith.com)**
+
 ![The homepage: sketches and studies laid out on a park map](docs/homepage.webp)
 
 Sketches and studies in ink and watercolor by Chandira Imanjith, a first-year architecture student at the City School of Architecture, Colombo.
@@ -31,7 +33,7 @@ The tests serve the built site through Cloudflare's own local runtime (`wrangler
 - **Pages** are in `src/pages/`, styles in `src/styles/global.css` and the little JavaScript the site runs in `src/scripts/`.
 - The park on the home page is drawn once at build time by `src/lib/park.ts`.
 
-The site is hosted on Cloudflare Workers at [chandiraimanjith.com](https://chandiraimanjith.com). Pushing to `main` builds and deploys it (Workers Builds runs `npm run build`, then `npx wrangler deploy`); `wrangler.jsonc` holds the settings. Old links such as `project.html?p=malaga` redirect to the new addresses (`/projects/malaga`); that is the only request that runs code (`worker/index.js`), everything else is a static file. The old address, imangiths-portfolio-website.vercel.app, now only redirects here (`vercel.json`) so links already shared keep working.
+The site is hosted on Cloudflare Workers at [chandiraimanjith.com](https://chandiraimanjith.com). Pushing to `main` builds and deploys it (Workers Builds runs `npm run build`, then `npx wrangler deploy`); `wrangler.jsonc` holds the settings. Old links such as `project.html?p=malaga` redirect to the new addresses (`/projects/malaga`); that is the only request that runs code (`worker/index.js`), everything else is a static file.
 
 ## Security
 
