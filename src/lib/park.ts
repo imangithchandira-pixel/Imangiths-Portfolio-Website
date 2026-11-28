@@ -31,11 +31,6 @@ export interface Node {
   y: number;
   w: number;
   h: number;
-  /** Slow drift: two frequencies (per ms) and two phases. */
-  f1: number;
-  f2: number;
-  p1: number;
-  p2: number;
 }
 
 interface Link {
@@ -107,8 +102,7 @@ function layout() {
     p.nodes.forEach((n) => {
       nodes.push({
         project: p, pi, src: n.img[0], x: n.x, y: n.y,
-        w: n.size * NODE_SCALE, h: (n.size * NODE_SCALE * n.img[2]) / n.img[1],
-        f1: 0, f2: 0, p1: 0, p2: 0
+        w: n.size * NODE_SCALE, h: (n.size * NODE_SCALE * n.img[2]) / n.img[1]
       });
     });
   });
@@ -134,14 +128,6 @@ function layout() {
       rest.splice(pick.bi, 1);
     }
   });
-
-  // The drift continues the same random sequence, piece by piece.
-  for (const n of nodes) {
-    n.f1 = 0.00022 + rand() * 0.00018;
-    n.f2 = 0.0002 + rand() * 0.00018;
-    n.p1 = rand() * 6.2832;
-    n.p2 = rand() * 6.2832;
-  }
 
   return { W, H, nodes, links };
 }

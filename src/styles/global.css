@@ -288,13 +288,7 @@ main { flex: 1 0 auto; }
 
 .park__bridge { fill: none; stroke: #c6c2b8; stroke-linecap: butt; }
 
-.map__node {
-  position: absolute;
-  /* The slow drift. Durations and phases per piece are set by the page. */
-  animation: drift-x 1s cubic-bezier(.37, 0, .63, 1) infinite alternate, drift-y 1s cubic-bezier(.37, 0, .63, 1) infinite alternate;
-}
-@keyframes drift-x { from { translate: -14px 0; } to { translate: 14px 0; } }
-@keyframes drift-y { from { transform: translateY(-14px); } to { transform: translateY(14px); } }
+.map__node { position: absolute; }
 .map__link {
   display: block; width: 100%; height: 100%;
   -webkit-user-drag: none;
@@ -554,7 +548,7 @@ main { flex: 1 0 auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .map__link, .wi, .media img, .map__img { transition: none !important; }
-  .map__node, .map__link { animation: none; }
+  .map__link { animation: none; }
   .park__route { transition: opacity .2s; }
   .map__hint.is-on { transition-delay: 0s; }
   .form__step.is-active { animation: none; }
