@@ -3,7 +3,6 @@
    Built to stay smooth on phones:
    - The page arrives already showing the map at its opening view (the camera's
      first position is pure CSS), so nothing waits for this script.
-   - The slow drift of the pieces is a CSS animation on the compositor.
    - This script only runs frames while the map is moving, and stops when it
      settles; an idle map costs nothing.
    - Dragging follows the finger 1:1. Wheel, keys and the glide after a flick

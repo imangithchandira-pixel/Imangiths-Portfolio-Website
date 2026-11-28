@@ -45,6 +45,18 @@ test('home map: every piece is a link to its project, and the map is on screen w
   expect(transform).not.toBe('none');
 });
 
+test('home map: the pieces hold still once they have appeared', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  // let the arrival ripple finish, then nothing on a piece may keep moving
+  await page.waitForTimeout(2500);
+  const running = await page.$$eval('.map__node', (els) => els.flatMap((el) => el.getAnimations({ subtree: true })).filter((a) => a.playState === 'running').length);
+  expect(running).toBe(0);
+  const where = () => page.$$eval('.map__node', (els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
+  const before = await where();
+  await page.waitForTimeout(1000);
+  expect(await where()).toEqual(before);
+});
+
 test('home map: keyboard and wheel move the camera, and it comes to rest', async ({ page, isMobile }) => {
   test.skip(isMobile, 'wheel and keys are desktop input');
   await page.goto('/');
