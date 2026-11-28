@@ -17,5 +17,8 @@
     "run_worker_first": ["/project", "/project.html"]
   },
   "routes": [{ "pattern": "chandiraimanjith.com", "custom_domain": true }],
+  // Pull requests get their own preview URL (`wrangler preview`); empty means
+  // they use the same settings as production.
+  "previews": {},
   "observability": { "enabled": true }
 }
