@@ -6,6 +6,11 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://chandiraimanjith.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://chandiraimanjith.com/:path*",
       "permanent": true
