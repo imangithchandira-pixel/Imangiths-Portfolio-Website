@@ -2,7 +2,6 @@
 dist/
 .astro/
 node_modules/
-.vercel/
 
 # Source PDFs and photos the web images were cut from (large; kept locally)
 originals/
